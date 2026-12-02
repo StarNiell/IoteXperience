@@ -31,6 +31,7 @@ function mergeLive(dbDevice: DeviceModel, mqttDevices: DeviceModel[]): DeviceMod
         timestamp: live.timestamp,
         subscription: live.subscription || dbDevice.subscription,
         status: live.status,
+        slots: live.slots,
     };
 }
 

@@ -30,3 +30,13 @@ export const ContactIcon: React.FC<IconProps & { closed: boolean }> = ({ closed,
         <path d={closed ? "M9 14h26" : "M9 14 33 4"} />
     </svg>
 );
+
+// Infrared: a remote control sending a signal (generic: it can drive any appliance)
+export const RemoteIcon: React.FC<IconProps> = ({ color = "currentColor", size = 30 }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="8" y="9" width="8" height="13" rx="2" />
+        <circle cx="12" cy="13" r="1.2" fill={color} stroke="none" />
+        <path d="M10.5 17.5h3" />
+        <path d="M9.2 5.6a4 4 0 0 1 5.6 0M6.8 3.2a7.4 7.4 0 0 1 10.4 0" />
+    </svg>
+);

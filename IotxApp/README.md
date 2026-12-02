@@ -13,7 +13,8 @@ More screenshots in the [project README](../README.md).
 
 ## Features
 
-- Dashboards with widgets for the device types: switch, button (short pulse), contact, sensor, camera
+- Dashboards with widgets for the device types: switch, button (short pulse), contact, sensor,
+  infrared (one button per code stored on the device, named on the device page), camera
 - Light and dark theme, automatic or chosen by the user; layout for phone, tablet and computer
 - MQTT over WebSocket with automatic reconnection; red widget headers when the connection is
   lost or a device stops sending data

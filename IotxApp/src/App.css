@@ -293,6 +293,68 @@ body {
   outline-offset: 3px;
 }
 
+/* ---------- Infrared (one button per stored code) ---------- */
+
+.iotx-ir {
+  align-items: flex-start;
+}
+.iotx-ir > svg {
+  flex: none;
+}
+.iotx-ir-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.iotx-ir-btn {
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--iotx-accent);
+  background: transparent;
+  color: var(--iotx-accent);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s, border-color 0.15s, color 0.15s;
+}
+/* Last code sent: outlined in the "on" colour */
+.iotx-ir-btn[data-last="true"] {
+  border-color: var(--iotx-on);
+  color: var(--iotx-on);
+}
+.iotx-ir-btn:active:not(:disabled),
+.iotx-ir-btn[data-sending="true"] {
+  background: var(--iotx-on);
+  border-color: var(--iotx-on);
+  color: #FFFFFF;
+  box-shadow: 0 0 0 5px var(--iotx-on-ring);
+}
+.iotx-ir-btn[data-sending="true"] {
+  animation: iotx-pulse 0.9s ease-in-out infinite;
+}
+.iotx-ir-btn:disabled {
+  cursor: not-allowed;
+}
+.iotx-ir-btn:disabled:not([data-sending="true"]) {
+  opacity: 0.6;
+}
+.iotx-ir-btn:focus-visible {
+  outline: 2px solid var(--iotx-accent);
+  outline-offset: 3px;
+}
+.iotx-ir-none {
+  font-size: 13px;
+  color: var(--iotx-muted);
+  text-align: right;
+}
+
 /* ---------- Contact ---------- */
 
 .iotx-led {
@@ -405,8 +467,8 @@ body {
   50% { opacity: 0.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .iotx-toggle, .iotx-toggle::after, .iotx-push, .iotx-push::after { transition: none; }
-  .iotx-toggle[data-pending="true"]::after { animation: none; }
+  .iotx-toggle, .iotx-toggle::after, .iotx-push, .iotx-push::after, .iotx-ir-btn { transition: none; }
+  .iotx-toggle[data-pending="true"]::after, .iotx-ir-btn[data-sending="true"] { animation: none; }
   .iotx-toast { animation: none; }
 }
 

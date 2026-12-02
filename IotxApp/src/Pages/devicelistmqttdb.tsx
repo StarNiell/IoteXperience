@@ -65,6 +65,12 @@ function valueText(row: DeviceRow): string {
             const main = `${(value + offset).toFixed(1)}${live.unit ?? ""}`;
             return live.value2 !== null && live.value2 !== undefined ? `${main} · ${live.value2}${live.unit2 ? " " + live.unit2 : ""}` : main;
         }
+        case "infrar": {
+            const slots = live.slots ?? [];
+            const stored = slots.filter(s => s !== "").length;
+            const last = value >= 1 ? (slots[value - 1] || `slot ${value}`) : "";
+            return `${last ? `Last: ${last}` : "No code sent"} · ${stored}/${slots.length} codes`;
+        }
         default: return String(live.value ?? "");
     }
 }

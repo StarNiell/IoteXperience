@@ -44,6 +44,12 @@ interface DevicePayload {
   subscription: string;
   status: string;
   ip?: string;
+  slots?: unknown;      // infrared: names of the stored codes ("" = empty slot)
+}
+
+// Slot names of an infrared device; anything that is not a string counts as an empty slot.
+function parseSlots(slots: unknown): string[] | undefined {
+  return Array.isArray(slots) ? slots.map(s => (typeof s === "string" ? s : "")) : undefined;
 }
 
 // Returns the payload of a device message, or null (with a warning) if it is not usable.
@@ -116,6 +122,7 @@ const MqttProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         subscription: payload.subscription,
         status: payload.status,
         ip: typeof payload.ip === "string" ? payload.ip : undefined,
+        slots: parseSlots(payload.slots),
       };
 
       if (deviceIndex !== -1) {

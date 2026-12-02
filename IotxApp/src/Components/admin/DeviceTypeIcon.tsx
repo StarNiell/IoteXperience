@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTemperatureHalf, faQuestion } from '@fortawesome/free-solid-svg-icons';
-import { PowerIcon, PushIcon } from '../widgets/icons';
+import { PowerIcon, PushIcon, RemoteIcon } from '../widgets/icons';
 
 // Small icon of a device type, for lists
 function DeviceTypeIcon({ type }: { type: string }) {
@@ -14,6 +14,7 @@ function DeviceTypeIcon({ type }: { type: string }) {
                 </svg>
             );
         case "sensor": return <FontAwesomeIcon icon={faTemperatureHalf} />;
+        case "infrar": return <RemoteIcon size={20} />;
         default: return <FontAwesomeIcon icon={faQuestion} />;
     }
 }

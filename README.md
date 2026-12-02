@@ -1,7 +1,7 @@
 # IoteXperience
 
-A self-hosted home-automation system: a web app to control switches, buttons, contacts and
-sensors and to watch cameras, an API server, a video proxy and Wi-Fi devices that talk MQTT.
+A self-hosted home-automation system: a web app to control switches, buttons, contacts,
+sensors and infrared remotes (air conditioners, boilers...) and to watch cameras, an API server, a video proxy and Wi-Fi devices that talk MQTT.
 Everything runs on one Linux server (services managed with PM2); the app works on phones,
 tablets and computers, in a light or dark theme.
 
@@ -33,7 +33,9 @@ WebSocket for the app) and the **PostgreSQL** database.
 [**WeMosIOT**](https://github.com/StarNiell/WeMosIOT) is the reference project for the
 devices integrated in IoteXperience: firmware for ESP8266 boards (WeMos D1) with
 experimental ESP32 support. A device can be a **switch**, a **button** (short pulse), a
-**contact** (any on/off input) or a **sensor** (temperature and humidity). It is set up from
+**contact** (any on/off input), a **sensor** (temperature and humidity) or an **infrared
+remote** (learns the codes of a remote control and sends them again: each stored code is a
+complete scene, e.g. "summer, 24 °C"). It is set up from
 its own web page (access-point mode on first start), connects to Wi-Fi and to the broker,
 publishes its state and receives commands:
 
@@ -50,7 +52,9 @@ Devices*) and can be put on a dashboard.
 Each widget shows the age of its data; the header turns **red** when the connection is
 lost or the device has not sent anything recently, and its command is disabled. The
 indicator next to the logo shows the connection state. Switches wait for the device to
-confirm the new state; buttons send a short pulse.
+confirm the new state; buttons send a short pulse. An infrared widget shows one button per
+code stored on the device, with the names given on the device page, and confirms each code
+sent.
 
 ![Dashboard on a computer](docs/screenshots/desktop.webp)
 
